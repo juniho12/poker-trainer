@@ -1,0 +1,106 @@
+:root {
+  --bg: #0a0c10;
+  --bg2: #111318;
+  --bg3: #181b22;
+  --bg4: #1e222c;
+  --border: rgba(255, 255, 255, 0.07);
+  --border2: rgba(255, 255, 255, 0.13);
+  --text: #e8eaf0;
+  --text2: #8b90a0;
+  --text3: #555a6a;
+  --green: #22c55e;
+  --green2: #16a34a;
+  --yellow: #f59e0b;
+  --yellow2: #d97706;
+  --red: #ef4444;
+  --red2: #dc2626;
+  --blue: #3b82f6;
+  --blue2: #2563eb;
+  --purple: #a855f7;
+  --cyan: #06b6d4;
+  --accent: #f59e0b;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--sans);
+}
+
+select,
+textarea {
+  font-family: var(--sans);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg4);
+  border-radius: 99px;
+}
+
+@keyframes pulse {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Mini cartas de poker ── */
+.card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 2px;
+  font-size: 0.82em;
+  font-weight: 700;
+  font-family: var(--mono);
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  vertical-align: middle;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.card-r { color: #d32f2f; }
+.card-b { color: #111; }

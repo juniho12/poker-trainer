@@ -1,0 +1,93 @@
+.section {}
+
+.gridHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 2px;
+  max-width: 520px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s;
+  border: 1px solid transparent;
+  user-select: none;
+}
+
+.cell:hover { transform: scale(1.15); z-index: 10; position: relative; }
+
+.fold    { background: rgba(239, 68, 68, 0.12);  border-color: rgba(239, 68, 68, 0.2);  color: rgba(239, 68, 68, 0.6); }
+.call    { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.3); color: rgba(245, 158, 11, 0.85); }
+.raise   { background: rgba(34, 197, 94, 0.14);  border-color: rgba(34, 197, 94, 0.3);  color: rgba(34, 197, 94, 0.85); }
+.push    { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.4); color: #c084fc; }
+.limp    { background: rgba(234, 179, 8, 0.14);  border-color: rgba(234, 179, 8, 0.35); color: rgba(234, 179, 8, 0.9); }
+
+.freqText {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.selected {
+  border-color: #fff !important;
+  transform: scale(1.2);
+  z-index: 20;
+  position: relative;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.dotPush    { background: rgba(168, 85, 247, 0.5); }
+.dotRaise   { background: rgba(34, 197, 94, 0.5); }
+.dotCall    { background: rgba(245, 158, 11, 0.5); }
+.dotLimp    { background: rgba(234, 179, 8, 0.6); }
+.dotFold    { background: rgba(239, 68, 68, 0.2); }

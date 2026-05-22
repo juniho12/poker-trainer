@@ -1,0 +1,240 @@
+.subNav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+.subTab {
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.subTab:hover { color: var(--text); }
+.subTabActive {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.callout {
+  background: rgba(245,158,11,0.08);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.note {
+  background: var(--bg3);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.note code {
+  font-family: var(--mono);
+  background: var(--bg2);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+
+.filterRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filterLabel {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text3);
+}
+
+/* ── Cards de posts (queue) ─────────────────────────────────────────── */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.postCard {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.postImageWrap {
+  position: relative;
+  background: var(--bg2);
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.postImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.postImagePlaceholder {
+  color: var(--text3);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+.postBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+.postBadgeType {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.postBody {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.postMeta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text3);
+  flex-wrap: wrap;
+}
+.caption {
+  white-space: pre-wrap;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.captionEdit {
+  background: var(--bg2);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+  resize: vertical;
+  min-height: 140px;
+  width: 100%;
+}
+.postFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text3);
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+  margin-top: auto;
+}
+.postFooterDate { color: var(--text2); }
+.postCost {
+  color: var(--text3);
+}
+.reviewNotes {
+  background: var(--bg2);
+  border-left: 2px solid var(--accent);
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--text2);
+  border-radius: 0 4px 4px 0;
+}
+.postActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Tabela com truncate ────────────────────────────────────────────── */
+.tdTruncate {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ── Feature cards ──────────────────────────────────────────────────── */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.featureCard {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.featureCardDisabled {
+  opacity: 0.5;
+}
+.featureHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.featureDesc {
+  font-size: 11.5px;
+  color: var(--text2);
+  line-height: 1.45;
+  margin: 0;
+}
+.tagRow {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}

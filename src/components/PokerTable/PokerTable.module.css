@@ -1,0 +1,418 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* ══ MESA ══ */
+.tableOuter {
+  width: 100%;
+  max-width: 680px;
+  padding: 0 16px;
+}
+
+.tableFelt {
+  position: relative;
+  width: 100%;
+  padding-bottom: 68%;
+  background: radial-gradient(ellipse 80% 70% at 50% 44%,
+    #1e5c35 0%,
+    #174d2c 40%,
+    #0f3320 70%,
+    #0a2218 100%
+  );
+  border-radius: 50% / 42%;
+  border: 7px solid #3d2a12;
+  box-shadow:
+    0 0 0 3px #5c4020,
+    0 0 0 6px #2a1a08,
+    0 24px 70px rgba(0, 0, 0, 0.75),
+    inset 0 2px 12px rgba(255,255,255,0.04),
+    inset 0 -8px 32px rgba(0, 0, 0, 0.4);
+  overflow: visible;
+}
+
+.tableFelt::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50% / 42%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+/* ── CENTRO DA MESA ── */
+.tableCenter {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.phaseBadge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(245, 158, 11, 0.55);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.vsRaiseBadge {
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: rgba(96, 165, 250, 0.7);
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 4px;
+  padding: 1px 8px;
+}
+
+.bountyBadge {
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: rgba(245, 158, 11, 0.4);
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 4px;
+  padding: 1px 8px;
+}
+
+/* ── BLIND CHIPS ── */
+.blindChip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 7px;
+  font-weight: 700;
+  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+  letter-spacing: 0.03em;
+}
+
+.sbChip {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #fff;
+  border: 2px solid #3b82f6;
+}
+
+.bbChip {
+  background: linear-gradient(135deg, #b91c1c, #dc2626);
+  color: #fff;
+  border: 2px solid #ef4444;
+}
+
+/* ══ ASSENTOS ══ */
+.seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+}
+
+.seatHero {
+  z-index: 12;
+}
+
+.seatOpp {
+  /* sem tratamento especial */
+}
+
+/* ── CARTAS DO ASSENTO ── */
+.seatCards {
+  display: flex;
+  gap: 3px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+/* ── BADGE: posição + stack ── */
+.seatBadge {
+  background: rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+  padding: 3px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+.seatBadgeHero {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
+}
+
+.seatBadgeRaiser {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+}
+
+.badgePos {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.seatBadgeHero .badgePos  { color: var(--accent); }
+.seatBadgeRaiser .badgePos { color: #93c5fd; }
+
+.badgeSep {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.badgeStack {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.seatBadgeHero .badgeStack   { color: rgba(245, 158, 11, 0.8); }
+.seatBadgeRaiser .badgeStack { color: #60a5fa; }
+
+/* ── BADGE DE RAISE ── */
+.raiseBadge {
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(59, 130, 246, 0.55);
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #93c5fd;
+  white-space: nowrap;
+  animation: pulseBlue 2s ease-in-out infinite;
+}
+
+@keyframes pulseBlue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(59, 130, 246, 0); }
+}
+
+/* ── SEAT RAISER highlight ── */
+.seatRaiser .cardBack {
+  background: linear-gradient(145deg, #1e3a8a 0%, #1e40af 60%, #3b82f6 100%);
+  border-color: rgba(147, 197, 253, 0.4);
+}
+
+/* ── SEAT FOLDED ── */
+.seatFolded {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.foldedCards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 24px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.badgeFolded {
+  font-size: 9px;
+  font-weight: 700;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+  margin-left: 3px;
+}
+
+/* ── BOTÃO DEALER ── */
+.dealerBtn {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5f5dc, #e8e0c0);
+  color: #222;
+  font-size: 8px;
+  font-weight: 700;
+  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+  z-index: 15;
+}
+
+/* ── CARTAS DO HERO ── */
+.card {
+  width: 48px;
+  height: 68px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.card.red   { background: #ffffff; color: #dc2626; }
+.card.black { background: #ffffff; color: #111111; }
+
+.cardPlaceholder {
+  background: rgba(255,255,255,0.06);
+  border: 1px dashed rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.2);
+  font-size: 20px;
+  font-weight: 300;
+}
+
+.cardRank { font-size: 20px; line-height: 1; }
+.cardSuit { font-size: 15px; line-height: 1; }
+
+/* ── CARTA DE FUNDO (oponentes) ── */
+.cardBack {
+  width: 17px;
+  height: 24px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #1e3a8a 0%, #1e40af 60%, #1d4ed8 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.55);
+}
+
+/* ══ ÁREA ABAIXO DA MESA ══ */
+.belowTable {
+  width: 100%;
+  max-width: 680px;
+  padding: 14px 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.waitingMsg {
+  font-size: 13px;
+  color: var(--text3);
+  padding: 4px 0;
+}
+
+.waitingMsg strong { color: var(--accent); }
+
+.handInfo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.handKey {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.handCtx {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.handCtxRaise {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* ── BOTÕES DE AÇÃO ── */
+.actionRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.actionBtn {
+  flex: 1;
+  max-width: 150px;
+  padding: 11px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 2px solid;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+}
+
+.actionBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  filter: brightness(1.15);
+}
+
+.actionBtn:disabled { opacity: 0.22; cursor: not-allowed; transform: none; }
+
+.fold  { background: rgba(239,68,68,0.1);  border-color: rgba(239,68,68,0.5);  color: #f87171; }
+.call  { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.5); color: var(--accent); }
+.raise { background: rgba(34,197,94,0.1);  border-color: rgba(34,197,94,0.5);  color: #4ade80; }
+.push  { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.5); color: #c084fc; }
+
+/* ── NOVA MÃO ── */
+.newHandBtn {
+  padding: 7px 22px;
+  border-radius: 99px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text3);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.newHandBtn:hover { color: var(--text2); border-color: var(--border2); background: var(--bg3); }
+
+.newHandBtnActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 9px 32px;
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+.newHandBtnActive:hover {
+  background: var(--yellow2);
+  border-color: var(--yellow2);
+  color: #000;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.45); }
+  50%       { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
+}

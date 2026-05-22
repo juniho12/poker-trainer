@@ -1,0 +1,175 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feedbackWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.35s ease;
+}
+
+.nextHandBtn {
+  align-self: flex-start;
+  padding: 10px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.04em;
+  font-family: var(--mono);
+  animation: slideIn 0.25s ease;
+}
+
+.nextHandBtn:hover {
+  background: var(--yellow2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── DRILL BANNER ─────────────────────────────────────────────── */
+.drillBanner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+.drillBannerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.drillBannerTitle {
+  font-size: 12px;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.drillBannerSub {
+  font-size: 10px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+.drillProgressTrack {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex: 1;
+}
+
+.drillDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.dotPending  { background: var(--bg4); border: 1px solid var(--border); }
+.dotCorrect  { background: var(--green); }
+.dotWrong    { background: var(--red); }
+
+/* ── DRILL COMPLETE OVERLAY ───────────────────────────────────── */
+.drillComplete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.drillCompleteIcon {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.drillCompleteTitle {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.drillCompleteLabel {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+.drillScore {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.scoreGreen { color: var(--green); }
+.scoreYellow { color: var(--yellow); }
+.scoreRed { color: var(--red); }
+.scoreSlash { color: var(--text3); font-size: 20px; }
+.scoreLabel { font-size: 13px; color: var(--text3); }
+
+.drillScoreBar {
+  width: 200px;
+  height: 6px;
+  background: var(--bg4);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.drillScoreBarFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}
+
+.drillBackBtn {
+  margin-top: 8px;
+  padding: 10px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  transition: all 0.18s;
+}
+.drillBackBtn:hover {
+  background: var(--yellow2);
+  transform: translateY(-1px);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
